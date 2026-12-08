@@ -1,0 +1,148 @@
+// Jobs follow the résumé.
+
+export type Role = {
+  title: string;
+  dates: string;
+  bullets: string[];
+  tech: string[];
+};
+
+export type Job = {
+  company: string;
+  roles: Role[];
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  /** Screenshot for the card and case study; leave out if there isn't one */
+  image?: string;
+  /** One-line summary for the card */
+  description: string;
+  tech: string[];
+  siteUrl?: string;
+  githubUrl?: string;
+  // Case study (work/$slug page)
+  role: string;
+  problem: string;
+  approach: string[];
+  architecture: string[];
+  outcome: string[];
+  evals?: string[];
+};
+
+export const jobs: Job[] = [
+  {
+    company: "Epsilon",
+    roles: [
+      {
+        title: "Publisher Integration Engineer",
+        dates: "Apr 2022 – Present",
+        bullets: [
+          "Integrate publishers and exchanges into Epsilon's ad serving system, and monitor and debug its components.",
+          "Own several internal tools end to end, built with JavaScript, Python and lit-html to speed up the team's processes.",
+          "Co-authored a large automation tool that streamlines the team's Jira workflow and standardises its output.",
+          "Wrote the team's standard troubleshooting procedures and reference documentation.",
+        ],
+        tech: [
+          "JavaScript",
+          "Python",
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "lit-html",
+          "Jira API",
+        ],
+      },
+    ],
+  },
+  {
+    company: "GoDaddy",
+    roles: [
+      {
+        title: "Software Developer Intern",
+        dates: "Apr 2020 – Aug 2020",
+        bullets: [
+          "Built and maintained components and applications across GoDaddy's software, front end and back end.",
+          "Unit tested with Jest, tested React components in Storybook and published packages.",
+        ],
+        tech: ["React", "JavaScript", "Express", "Jest", "Storybook"],
+      },
+    ],
+  },
+  {
+    company: "Forbes",
+    roles: [
+      {
+        title: "Frontend Web Developer Intern",
+        dates: "Dec 2018 – May 2019",
+        bullets: [
+          "Built features for Forbes's CMS in Angular, with Quill.js for rich text editing.",
+          "Unit tested Angular components and services with Jasmine.",
+          "Designed and built an internal app with Gatsby, React and Node.js.",
+        ],
+        tech: ["Angular", "JavaScript", "Sass", "Jasmine", "Gatsby", "React"],
+      },
+    ],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    slug: "tickethub",
+    name: "Tickethub",
+    description:
+      "Agentic support-ticket triage that enriches, routes and acts on tickets across HubSpot, Slack and Linear.",
+    // TODO: add links and outcomes once it ships
+    tech: [
+      "TypeScript",
+      "Next.js",
+      "Claude API",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Drizzle",
+      "HubSpot API",
+      "Slack API",
+      "Linear API",
+    ],
+    role: "Design and build. In progress.",
+    problem:
+      "Triaging support tickets by hand is slow: each one needs context gathered, an owner chosen and follow-up work done in several tools.",
+    approach: [
+      "Enriches each ticket with context before deciding what to do with it.",
+      "Routes tickets and takes actions across HubSpot, Slack and Linear.",
+      "High-risk actions wait for a human to approve them instead of running automatically.",
+    ],
+    architecture: [
+      "Integrations with HubSpot (CRM), Slack (team chat) and Linear (issue tracking).",
+      "An approval gate in front of every high-risk action.",
+    ],
+    outcome: [
+      "Still in progress, so there are no results to share yet. The goal is the full agentic loop — enrich, decide, act — with a person in control of the risky steps.",
+    ],
+  },
+  {
+    slug: "this-portfolio",
+    name: "This Portfolio",
+    description:
+      "A JRPG-style portfolio with an AI narrator you can question in the dialogue box.",
+    tech: ["TanStack Start", "React", "TypeScript", "Claude API", "Vitest"],
+    githubUrl: "https://github.com/blackinferno1000/portfolio",
+    role: "Design and build.",
+    problem:
+      "Portfolios are skimmed in seconds. I wanted one that's memorable, quick to scan, and shows full-stack and AI work rather than just listing it.",
+    approach: [
+      "Menu-style UI: every section explains itself in a typewriter dialogue box on hover, tap, focus or arrow keys.",
+      '"Ask me": questions stream back from a server route that grounds Claude in the site\'s own data.',
+      "Strict TypeScript, tests and CI on every push.",
+    ],
+    architecture: [
+      "TanStack Start with SSR on Netlify Functions; content lives in typed data modules.",
+      "/api/ask server route: validation, per-IP and site-wide rate limits, prompt-cached system context, streamed response.",
+      "Accessible by default: keyboard navigation, aria-live dialogue, reduced-motion support.",
+    ],
+    outcome: [
+      "The site itself is the demo — try asking the dialogue box a question.",
+    ],
+  },
+];

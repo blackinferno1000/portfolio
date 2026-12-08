@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/pixelify-sans/700.css";
+
+html {
+  color-scheme: light;
+}
+body {
+  @apply bg-site-bg text-ink;
+}
+
+/* JRPG palette sampled from a Dragon Quest VIII menu:
+   parchment page, lighter tan panels, dark brown ink */
+@theme {
+  --color-site-bg: #a48c5f;
+  --color-window-top: #c2ab78;
+  --color-window-bottom: #ad965f;
+  --color-ink: #2b1c12;
+  --color-cream: #f3e9d2;
+  /* Highlight: the gold of the menu's selected row */
+  --color-accent: #e2b866;
+  /* Pixel display font for headings, labels and the dialogue box */
+  --font-pixel: "Pixelify Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Window surface (no border), used by every panel and the dialogue box */
+@utility window {
+  @apply bg-linear-to-b from-window-top to-window-bottom text-ink shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)];
+}
+
+/* Gold section label, like the selected row in the reference menu */
+@utility window-title {
+  @apply self-start rounded-sm bg-accent px-2 py-0.5 font-pixel text-sm tracking-wider text-ink uppercase;
+}
+
+/* Dark button used for links (socials, project links) */
+@utility button {
+  @apply rounded-md bg-ink px-3 py-1.5 text-sm font-semibold text-cream hover:bg-accent hover:text-ink;
+}
+
+/* Gold call-to-action variant (LinkedIn), used together with `button` */
+@utility button-primary {
+  @apply bg-accent text-ink shadow-[0_0_0_2px_var(--color-ink)] hover:bg-cream;
+}
+
+/* Scrollbars: thin, translucent ink thumb on a transparent track */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink) 30%, transparent)
+    transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-ink) 30%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-ink) 50%, transparent);
+}

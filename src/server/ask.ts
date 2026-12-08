@@ -1,0 +1,125 @@
+// Handler for POST /api/ask: validates the question, rate-limits by IP and
+// streams Claude's answer back as plain text.
+import Anthropic from "@anthropic-ai/sdk";
+import { SYSTEM_PROMPT } from "./ask-context";
+import { createRateLimiter } from "./rate-limit";
+import { MAX_QUESTION_LENGTH } from "../lib/ask";
+
+const DAY = 24 * 60 * 60_000;
+export const GLOBAL_DAILY_LIMIT = 500;
+
+const perIp = createRateLimiter([
+  { limit: 5, ms: 60_000 },
+  { limit: 30, ms: DAY },
+]);
+// Caps total spend even if the per-IP limit is dodged (e.g. by rotating a
+// spoofed X-Forwarded-For on a host that doesn't overwrite it).
+const sitewide = createRateLimiter([{ limit: GLOBAL_DAILY_LIMIT, ms: DAY }]);
+
+// The SDK's default retries (2, with backoff) cover dropped connections,
+// rate limits, overload and other server errors before the stream starts.
+let client: Anthropic | undefined;
+const getClient = () => (client ??= new Anthropic());
+
+function openStream(question: string) {
+  return getClient().messages.stream({
+    // Haiku is quick and cheap, and the answers only need what's in the
+    // prompt. It has no server-side fallback model, so there's no `fallbacks`.
+    model: "claude-haiku-5-5",
+    max_tokens: 1024, // answers are deliberately short
+    output_config: { effort: "low" },
+    system: [
+      {
+        type: "text",
+        text: SYSTEM_PROMPT,
+        cache_control: { type: "ephemeral" },
+      },
+    ],
+    messages: [{ role: "user", content: question }],
+  });
+}
+
+const text = (body: string, status: number) =>
+  new Response(body, {
+    status,
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+
+// Netlify sets x-nf-client-connection-ip itself, so clients can't spoof it.
+// Elsewhere fall back to X-Forwarded-For, which is only trustworthy behind a
+// proxy that overwrites it; the site-wide cap is the backstop when it isn't.
+function clientIp(request: Request) {
+  return (
+    request.headers.get("x-nf-client-connection-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
+export async function handleAsk(request: Request): Promise<Response> {
+  const body = (await request.json().catch(() => null)) as {
+    question?: unknown;
+  } | null;
+  const question =
+    typeof body?.question === "string" ? body.question.trim() : "";
+  if (!question || question.length > MAX_QUESTION_LENGTH) {
+    return text(
+      `Please ask a question between 1 and ${MAX_QUESTION_LENGTH} characters.`,
+      400,
+    );
+  }
+
+  if (!perIp.allow(clientIp(request))) {
+    return text("The narrator needs a short rest. Try again in a minute.", 429);
+  }
+  if (!sitewide.allow("all")) {
+    return text(
+      "The narrator has answered enough for today. Come back tomorrow!",
+      429,
+    );
+  }
+
+  try {
+    getClient(); // throws here if ANTHROPIC_API_KEY is missing
+  } catch {
+    return text("The narrator isn't available right now.", 503);
+  }
+
+  const encoder = new TextEncoder();
+  const stream = openStream(question);
+  let cancelled = false;
+
+  const body$ = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (s: string) => controller.enqueue(encoder.encode(s));
+      stream.on("text", send);
+      try {
+        const message = await stream.finalMessage();
+        if (message.stop_reason === "refusal") {
+          send("\nThe narrator can't help with that one.");
+        }
+      } catch (error) {
+        if (cancelled) return;
+        send(
+          error instanceof Anthropic.RateLimitError
+            ? "\nThe narrator is busy. Try again shortly."
+            : "\nThe narrator lost their train of thought. Please try again.",
+        );
+      }
+      if (!cancelled) controller.close();
+    },
+    // The visitor closed the box or left: stop paying for tokens
+    cancel() {
+      cancelled = true;
+      stream.abort();
+    },
+  });
+
+  return new Response(body$, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
+  });
+}

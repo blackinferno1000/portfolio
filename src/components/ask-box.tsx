@@ -1,0 +1,156 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { MAX_QUESTION_LENGTH } from "../lib/ask";
+
+type Status = "idle" | "loading" | "streaming" | "done";
+
+// One-click starters so visitors don't face a blank input
+export const SUGGESTIONS = [
+  "What has he built with LLMs?",
+  "What's his backend experience?",
+  "Is he open to new roles?",
+];
+
+// "Ask me" mode of the dialogue box: sends a question to /api/ask and
+// streams the narrator's answer in as it arrives.
+export function AskBox({ onClose }: { onClose: () => void }) {
+  const [question, setQuestion] = useState("");
+  const [asked, setAsked] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const abort = useRef<AbortController | null>(null);
+
+  // Closing the box mid-answer cancels the request; the server then aborts
+  // the Claude stream so no more tokens are billed.
+  useEffect(() => () => abort.current?.abort(), []);
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    void ask(question);
+  }
+
+  async function ask(text: string) {
+    const q = text.trim();
+    if (!q) return;
+    abort.current?.abort();
+    abort.current = new AbortController();
+    setAsked(q);
+    setAnswer("");
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q }),
+        signal: abort.current.signal,
+      });
+      if (!res.ok || !res.body) {
+        setAnswer(await res.text());
+        return setStatus("done");
+      }
+      setStatus("streaming");
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        setAnswer((a) => a + decoder.decode(value, { stream: true }));
+      }
+      setStatus("done");
+    } catch (error) {
+      if ((error as Error).name === "AbortError") return;
+      setAnswer("Couldn't reach the narrator. Please try again.");
+      setStatus("done");
+    }
+  }
+
+  // Keep what has arrived so far and end the answer early
+  function stop() {
+    abort.current?.abort();
+    setStatus("done");
+  }
+
+  function reset() {
+    abort.current?.abort();
+    setQuestion("");
+    setAnswer("");
+    setStatus("idle");
+  }
+
+  if (status === "idle") {
+    return (
+      <div className="flex flex-col gap-2">
+        <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
+          <label htmlFor="ask-input" className="font-pixel">
+            Ask ▸
+          </label>
+          <input
+            id="ask-input"
+            autoFocus
+            value={question}
+            maxLength={MAX_QUESTION_LENGTH}
+            onChange={(e) => setQuestion(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && onClose()}
+            placeholder="Ask about my experience, projects or skills"
+            className="min-w-0 flex-1 rounded-sm bg-cream/40 px-2 py-1 placeholder:text-ink/50 focus:outline-2 focus:outline-accent"
+          />
+          <button type="submit" className="button">
+            Send
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="px-1 text-xl"
+          >
+            ×
+          </button>
+        </form>
+        <ul aria-label="Suggested questions" className="flex flex-wrap gap-1.5">
+          {SUGGESTIONS.map((suggestion) => (
+            <li key={suggestion}>
+              <button
+                type="button"
+                onClick={() => ask(suggestion)}
+                className="rounded-full bg-cream/40 px-2.5 py-0.5 text-sm hover:bg-accent"
+              >
+                {suggestion}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-sm opacity-70">“{asked}”</p>
+      <p aria-busy={status !== "done"}>{answer || "…"}</p>
+      {/* Announce the whole answer once it's finished */}
+      <p className="sr-only" aria-live="polite">
+        {status === "done" ? answer : ""}
+      </p>
+      {status !== "done" && (
+        <div>
+          <button type="button" onClick={stop} className="button">
+            Stop
+          </button>
+        </div>
+      )}
+      {status === "done" && (
+        <div className="flex gap-2">
+          <button type="button" onClick={reset} className="button">
+            Ask another
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-2 font-semibold underline"
+          >
+            Done
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

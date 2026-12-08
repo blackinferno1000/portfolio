@@ -1,0 +1,111 @@
+// Career details follow the résumé. The stat numbers, hobby descriptions and
+// fun facts are drafts to check.
+// Each section's `tooltip` is the flavour line shown in the dialogue box.
+
+export const about = {
+  portrait: {
+    src: "/profile.jpg",
+    tooltip: "That's me.",
+  },
+  character: {
+    name: "Sean Lightfoot",
+    class: "Software Engineer",
+    subclass: "Full Stack · AI · Integrations",
+    yearsExperience: 4,
+    availability: "Open to Work",
+    tooltip: "Level goes up by one every year in the field.",
+  },
+  stats: {
+    tooltip: "Some details about me.",
+    items: [
+      { name: "Home base", value: "Illinois" },
+      { name: "Coffee / day", value: "2 cups" },
+      { name: "Albums / year", value: "48" },
+      { name: "Days training / week", value: "3" },
+    ],
+  },
+  bio: {
+    text: "Full-stack engineer with four years in ad tech at Epsilon, integrating publishers and exchanges and building the internal tools my team runs on. Lately I build agentic systems: LLMs that act across real business tools, with a human in the loop where it matters. Most recently, I've started making games too.",
+    tooltip:
+      "Fun fact: I got into code through making small web games, robotics, and Arduino projects.",
+    links: {
+      linkedin: "https://www.linkedin.com/in/seanlightfoot/",
+      github: "https://github.com/blackinferno1000",
+    },
+  },
+  education: {
+    degree: "B.Sc. New Media Interactive Development",
+    school: "Rochester Institute of Technology",
+    years: "2016 – 2021",
+    tooltip:
+      "My degree covered the fundamentals of computer science with explorations into various mediums where software can be applied.",
+  },
+  abilities: {
+    tooltip:
+      "JavaScript and TypeScript end to end is home base. Lately most of my time goes into agentic tools and the plumbing around them.",
+    groups: [
+      {
+        category: "Languages",
+        items: [
+          "TypeScript",
+          "JavaScript",
+          "Python",
+          "SQL",
+          "HTML",
+          "CSS",
+          "C++",
+        ],
+      },
+      {
+        category: "Frontend",
+        items: ["React", "Next.js", "React Native", "Expo", "Tailwind CSS"],
+      },
+      {
+        category: "Backend & Data",
+        items: ["Node.js", "Express", "PostgreSQL", "REST"],
+      },
+      {
+        category: "AI / LLM",
+        items: [
+          "Claude API",
+          "Agentic workflows",
+          "Tool use",
+          "Human-in-the-loop",
+        ],
+      },
+      {
+        category: "Testing & Tooling",
+        items: [
+          "Git",
+          "GitHub Actions",
+          "Jest",
+          "Vitest",
+          "Storybook",
+          "Postman",
+        ],
+      },
+    ],
+  },
+  hobbies: {
+    tooltip: "What I do in my free time.",
+    items: [
+      {
+        name: "Music production",
+        description: "Making beats and tracks in my spare time.",
+      },
+      {
+        name: "Muay Thai",
+        description: "Training to stay sharp and switch off from the screen.",
+      },
+      {
+        name: "Cooking",
+        description: "Trying new recipes and cooking for friends and family.",
+      },
+      {
+        name: "Gaming",
+        description:
+          "What got me into code, and now into making games of my own.",
+      },
+    ],
+  },
+};
