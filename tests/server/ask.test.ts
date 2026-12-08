@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Mock the SDK: stream() emits text deltas, then finishes (or fails).
 const streamMock = vi.fn();
@@ -61,6 +61,17 @@ describe("handleAsk", () => {
   beforeEach(() => {
     vi.resetModules(); // fresh rate limiter per test
     streamMock.mockReset();
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("answers 503 without calling Claude when the API key is missing", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    const { handleAsk } = await import("../../src/server/ask");
+    const res = await handleAsk(post({ question: "hi" }));
+    expect(res.status).toBe(503);
+    expect(streamMock).not.toHaveBeenCalled();
   });
 
   it("rejects empty and over-long questions", async () => {

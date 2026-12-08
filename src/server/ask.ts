@@ -80,9 +80,9 @@ export async function handleAsk(request: Request): Promise<Response> {
     );
   }
 
-  try {
-    getClient(); // throws here if ANTHROPIC_API_KEY is missing
-  } catch {
+  // Check up front: the SDK only fails on the first request without a key
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.error("ANTHROPIC_API_KEY is not set");
     return text("The narrator isn't available right now.", 503);
   }
 
@@ -101,6 +101,8 @@ export async function handleAsk(request: Request): Promise<Response> {
         }
       } catch (error) {
         if (cancelled) return;
+        // Shows the real cause in the host's function logs
+        console.error("Ask failed:", error);
         send(
           error instanceof Anthropic.RateLimitError
             ? "\nThe narrator is busy. Try again shortly."
