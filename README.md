@@ -1,5 +1,7 @@
 # Sean Lightfoot — Portfolio
 
+**Live: [seanlightfoot.com](https://www.seanlightfoot.com)**
+
 A portfolio styled like a JRPG status menu, built as a small full-stack app:
 
 - **Dialogue box** that explains whatever you hover, tap, tab or arrow-key to.
@@ -7,7 +9,7 @@ A portfolio styled like a JRPG status menu, built as a small full-stack app:
   data, streamed from a server route backed by the Claude API.
 - **Project case studies** — problem, approach, architecture, outcome and evals.
 
-<!-- TODO: add a screenshot, e.g. ![About page](docs/screenshot.png) -->
+![The About page](docs/screenshot.png)
 
 ## Stack
 
@@ -39,12 +41,17 @@ pnpm dev               # http://localhost:3000
 Functions; `netlify.toml` holds the build settings.
 
 1. Connect the repo in Netlify (no extra build settings needed).
-2. Add `ANTHROPIC_API_KEY` under Project configuration → Environment variables.
+2. Add `ANTHROPIC_API_KEY` under Project configuration → Environment variables,
+   with a value for the Production context and the Functions scope, then redeploy.
 3. Set a monthly spend limit in the Anthropic Console.
 
 The rate limits live in memory, so on Netlify they're per warm function
 instance and reset on cold starts: a speed bump, not a guarantee. The Console
 spend limit is the real cap.
+
+Security headers (CSP and friends) are set by request middleware in
+`src/start.ts`: Netlify applies `netlify.toml` headers to static files only,
+and every page here is server-rendered.
 
 ## Project layout
 

@@ -3,6 +3,7 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { Wrapper } from "../components/wrapper";
 import appCss from "../styles/app.css?url";
 
+const SITE_URL = "https://www.seanlightfoot.com";
 const TITLE = "Sean Lightfoot — Software Engineer (Full Stack & AI)";
 const DESCRIPTION =
   "Portfolio of Sean Lightfoot, a software engineer building full-stack products and LLM features with TypeScript, React, Postgres and the Claude API.";
@@ -14,10 +15,18 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      // Link previews (LinkedIn, Slack, etc.). TODO: add an og:image
+      // Link previews (LinkedIn, Slack, etc.). Crawlers need an absolute URL.
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE_URL}/og.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Sean Lightfoot's portfolio, styled like a JRPG status menu",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
