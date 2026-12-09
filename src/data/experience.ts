@@ -126,7 +126,15 @@ export const projects: Project[] = [
     name: "This Portfolio",
     description:
       "A JRPG-style portfolio with an AI narrator you can question in the dialogue box.",
-    tech: ["TanStack Start", "React", "TypeScript", "Claude API", "Vitest"],
+    tech: [
+      "TanStack Start",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Claude API",
+      "Vitest",
+      "Netlify",
+    ],
     githubUrl: "https://github.com/blackinferno1000/portfolio",
     role: "Design and build.",
     problem:
@@ -142,6 +150,9 @@ export const projects: Project[] = [
       "Accessible by default: keyboard navigation, aria-live dialogue, reduced-motion support.",
     ],
     outcome: [
+      "Live at seanlightfoot.com; pages load in under 0.2 seconds.",
+      "21 unit tests; type checks, formatting, tests and a production build run in CI on every push.",
+      "Paid AI calls are bounded by per-IP and site-wide rate limits.",
       "The site itself is the demo — try asking the dialogue box a question.",
     ],
   },

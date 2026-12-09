@@ -1,5 +1,3 @@
-// Career details follow the résumé. The stat numbers, hobby descriptions and
-// fun facts are drafts to check.
 // Each section's `tooltip` is the flavour line shown in the dialogue box.
 
 export const about = {

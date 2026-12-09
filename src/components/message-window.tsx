@@ -10,7 +10,9 @@ export function MessageWindow({
   children: string;
 }) {
   return (
-    <StatusWindow title={title} className="mx-auto w-full max-w-md">
+    <StatusWindow className="mx-auto w-full max-w-md">
+      {/* The page's only heading, so it's an h1 styled like a window title */}
+      <h1 className="window-title">{title}</h1>
       <p>{children}</p>
       <Link to="/" className="self-start font-semibold underline">
         Back to About
