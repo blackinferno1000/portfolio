@@ -7,7 +7,7 @@ A portfolio styled like a JRPG status menu, built as a small full-stack app:
 - **Dialogue box** that explains whatever you hover, tap, tab or arrow-key to.
 - **"Ask me"** — type a question and an AI narrator answers from the site's own
   data, streamed from a server route backed by the Claude API.
-- **Project case studies** — problem, approach, architecture, outcome and evals.
+- **Project case studies** — problem, approach, architecture and outcome.
 
 ![The About page](docs/screenshot.png)
 
