@@ -12,6 +12,10 @@ export const SUGGESTIONS = [
   "Is he open to new roles?",
 ];
 
+// Phones skip autofocus so the suggested questions show first, instead of
+// the on-screen keyboard covering half the screen before anyone types.
+const hasMouse = () => window.matchMedia?.("(pointer: fine)").matches ?? false;
+
 // "Ask me" mode of the dialogue box: sends a question to /api/ask and
 // streams the narrator's answer in as it arrives.
 export function AskBox({ onClose }: { onClose: () => void }) {
@@ -87,7 +91,7 @@ export function AskBox({ onClose }: { onClose: () => void }) {
           </label>
           <input
             id="ask-input"
-            autoFocus
+            autoFocus={hasMouse()}
             value={question}
             maxLength={MAX_QUESTION_LENGTH}
             onChange={(e) => setQuestion(e.target.value)}

@@ -12,7 +12,13 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "viewport",
+        // Android: shrink the page for the keyboard so the sticky dialogue
+        // box sits above it instead of behind it (iOS ignores this)
+        content:
+          "width=device-width, initial-scale=1, interactive-widget=resizes-content",
+      },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       // Link previews (LinkedIn, Slack, etc.). Crawlers need an absolute URL.
