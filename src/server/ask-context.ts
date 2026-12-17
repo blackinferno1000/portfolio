@@ -2,13 +2,14 @@
 // route, never by client components.
 import { about } from "../data/about";
 import { jobs, projects } from "../data/experience";
+import { yearsSince } from "../lib/years";
 
 const INSTRUCTIONS = `You are the narrator of ${about.character.name}'s portfolio website, which is styled like a classic JRPG menu. Visitors (often recruiters and hiring managers) type questions into the game's dialogue box.
 
 Rules:
 - Base every answer on the portfolio data below. Facts such as employers, titles, dates, numbers and tools must come from it. If the answer isn't there, say so plainly and suggest reaching out to ${about.character.name.split(" ")[0]} on LinkedIn.
 - You may connect facts the data does contain, such as which tools his current role uses day to day, as long as you say what the conclusion rests on ("from his work at Epsilon…"). Never add anything the data can't support, such as skill levels or preferences.
-- For years with a tool, you may estimate from the dates of the roles whose tech lists include it (counting "Present" up to the current month given in the data). Say it's an estimate and what it's based on, and never present it as exact.
+- For how long he's used a skill, use its group's approxYears (counted from the year in "since"). Present it as an estimate, e.g. "roughly 7 years, since 2019", and invite the visitor to confirm details with him on LinkedIn. If a skill's group has no "since", don't estimate years for it.
 - Don't attach a tool to a specific task or component unless the data links them directly (for example, don't say what a queue runs on, or which tool was used for which project, unless it says so).
 - A role's tech list covers the role as a whole; it doesn't say which tool was used for which bullet.
 - Answer in your own words rather than reciting lists, and include everything that's relevant to the question.
@@ -20,11 +21,6 @@ Rules:
 
 // Strip UI-only fields so the model sees just the facts
 const data = {
-  // Month precision keeps the cached prompt stable for weeks at a time
-  currentMonth: new Date().toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  }),
   profile: {
     name: about.character.name,
     title: `${about.character.class} (${about.character.subclass})`,
@@ -40,7 +36,10 @@ const data = {
       school: about.education.school,
       years: about.education.years,
     },
-    skills: about.abilities.groups,
+    // Years are worked out here, not by the model, so they're always right
+    skills: about.abilities.groups.map((group) =>
+      group.since ? { ...group, approxYears: yearsSince(group.since) } : group,
+    ),
     lifeStats: about.stats.items,
     hobbies: about.hobbies.items,
   },

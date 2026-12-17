@@ -1,3 +1,8 @@
+import { yearsSince } from "../lib/years";
+
+// Full-time since April 2022; drives the level and the bio
+const careerYears = yearsSince(2022, 4);
+
 // Each section's `tooltip` is the flavour line shown in the dialogue box.
 
 export const about = {
@@ -9,7 +14,7 @@ export const about = {
     name: "Sean Lightfoot",
     class: "Software Engineer",
     subclass: "Full Stack · AI · Integrations",
-    yearsExperience: 4,
+    yearsExperience: careerYears,
     availability: "Open to Work",
     tooltip: "Level goes up by one every year in the field.",
   },
@@ -23,7 +28,7 @@ export const about = {
     ],
   },
   bio: {
-    text: "Full-stack engineer with four years in ad tech at Epsilon, integrating publishers and exchanges and building the internal tools my team runs on. Lately I build agentic systems: LLMs that act across real business tools, with a human in the loop where it matters. Most recently, I've started making games too.",
+    text: `Full-stack engineer with ${careerYears} years in ad tech at Epsilon, integrating publishers and exchanges and building the internal tools my team runs on. Lately I build agentic systems: LLMs that act across real business tools, with a human in the loop where it matters. Most recently, I've started making games too.`,
     tooltip:
       "Fun fact: I got into code through making small web games, robotics, and Arduino projects.",
     links: {
@@ -56,10 +61,12 @@ export const about = {
       },
       {
         category: "Frontend",
+        since: 2019, // roughly when each area started; the narrator estimates years from it
         items: ["React", "Next.js", "React Native", "Expo", "Tailwind CSS"],
       },
       {
         category: "Backend & Data",
+        since: 2020,
         items: [
           "Node.js",
           "Express",
