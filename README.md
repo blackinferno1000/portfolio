@@ -27,13 +27,14 @@ cp .env.example .env   # add ANTHROPIC_API_KEY to enable "Ask me"
 pnpm dev               # http://localhost:3000
 ```
 
-| Command                        | What it does        |
-| ------------------------------ | ------------------- |
-| `pnpm dev`                     | Dev server          |
-| `pnpm build`                   | Production build    |
-| `pnpm test`                    | Unit tests          |
-| `pnpm typecheck`               | TypeScript (strict) |
-| `pnpm format` / `format:check` | Prettier            |
+| Command                        | What it does                  |
+| ------------------------------ | ----------------------------- |
+| `pnpm dev`                     | Dev server                    |
+| `pnpm build`                   | Production build              |
+| `pnpm test`                    | Unit tests                    |
+| `pnpm typecheck`               | TypeScript (strict)           |
+| `pnpm eval`                    | "Ask me" eval (calls the API) |
+| `pnpm format` / `format:check` | Prettier                      |
 
 ## Deploy (Netlify)
 
@@ -86,6 +87,11 @@ the SDK retries transient API errors.
   an answer, so the model can't be steered into producing other links.
 
 Server code lives in `src/server/` and never ships to the browser.
+
+`pnpm eval` sends 15 real questions through the handler and checks each answer
+against the rules the prompt was tuned for: facts (years, numbers, school),
+no invented skills, LinkedIn handoffs, length and plain wording. It calls the
+API (well under a cent a run), so it runs on demand rather than in CI.
 
 ## Design notes
 
