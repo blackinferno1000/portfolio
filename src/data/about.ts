@@ -2,6 +2,9 @@ import { yearsSince } from "../lib/years";
 
 // Full-time since April 2022; drives the level and the bio
 const careerYears = yearsSince(2022, 4);
+// Roughly when each area started; the narrator estimates years from these
+const FRONTEND_SINCE = 2019;
+const BACKEND_SINCE = 2020;
 
 // Each section's `tooltip` is the flavour line shown in the dialogue box.
 
@@ -15,7 +18,7 @@ export const about = {
     class: "Software Engineer",
     subclass: "Full Stack · AI · Integrations",
     yearsExperience: careerYears,
-    availability: "Open to Work",
+    availability: "Open to Work, including remote roles",
     tooltip: "Level goes up by one every year in the field.",
   },
   stats: {
@@ -49,6 +52,15 @@ export const about = {
     groups: [
       {
         category: "Languages",
+        // Each language dates from the area it's used in; C++ has no estimate
+        sinceBySkill: {
+          TypeScript: FRONTEND_SINCE,
+          JavaScript: FRONTEND_SINCE,
+          HTML: FRONTEND_SINCE,
+          CSS: FRONTEND_SINCE,
+          Python: BACKEND_SINCE,
+          SQL: BACKEND_SINCE,
+        },
         items: [
           "TypeScript",
           "JavaScript",
@@ -61,12 +73,12 @@ export const about = {
       },
       {
         category: "Frontend",
-        since: 2019, // roughly when each area started; the narrator estimates years from it
+        since: FRONTEND_SINCE,
         items: ["React", "Next.js", "React Native", "Expo", "Tailwind CSS"],
       },
       {
         category: "Backend & Data",
-        since: 2020,
+        since: BACKEND_SINCE,
         items: [
           "Node.js",
           "Express",
