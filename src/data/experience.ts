@@ -40,7 +40,7 @@ export const jobs: Job[] = [
         dates: "Apr 2022 – Present",
         bullets: [
           "Integrate publishers and exchanges into Epsilon's ad serving system, and monitor and debug its components.",
-          "Own several internal tools end to end, built with JavaScript, Python and lit-html to speed up the team's processes.",
+          "Own several internal tools end to end that speed up the team's processes.",
           "Co-authored an automation tool that streamlines cross-team Jira workflows and standardizes their output.",
           "Wrote the team's standard troubleshooting procedures and reference documentation.",
         ],
