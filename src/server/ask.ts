@@ -29,7 +29,7 @@ function openStream(question: string) {
     // Thinking happens in hidden blocks before the answer (only text is sent to
     // the visitor), and shares this budget, so leave room beyond the short reply.
     max_tokens: 4096,
-    output_config: { effort: "medium" },
+    output_config: { effort: "high" },
     system: [
       {
         type: "text",

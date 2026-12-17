@@ -52,7 +52,7 @@ export const about = {
     groups: [
       {
         category: "Languages",
-        // Each language dates from the area it's used in; C++ has no estimate
+        // Each language dates from the area it's used in, except C++
         sinceBySkill: {
           TypeScript: FRONTEND_SINCE,
           JavaScript: FRONTEND_SINCE,
@@ -60,6 +60,7 @@ export const about = {
           CSS: FRONTEND_SINCE,
           Python: BACKEND_SINCE,
           SQL: BACKEND_SINCE,
+          "C++": 2025,
         },
         items: [
           "TypeScript",
