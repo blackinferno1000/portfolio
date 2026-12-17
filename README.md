@@ -7,7 +7,7 @@ A portfolio styled like a JRPG status menu, built as a small full-stack app:
 - **Dialogue box** that explains whatever you hover, tap, tab or arrow-key to.
 - **"Ask me"** — type a question and an AI narrator answers from the site's own
   data, streamed from a server route backed by the Claude API.
-- **Project case studies** — problem, approach, architecture and outcome.
+- **Project case studies** — problem, approach, architecture, outcome and evals.
 
 ![The About page](docs/screenshot.png)
 
@@ -56,14 +56,19 @@ and every page here is server-rendered.
 
 ## Project layout
 
-| Path                 | What's there                                                                |
-| -------------------- | --------------------------------------------------------------------------- |
-| `src/routes/`        | Pages (About, `work/` with its case studies) and the `api/ask` server route |
-| `src/server/`        | Server-only code: ask handler, system prompt, rate limiter                  |
-| `src/components/`    | Status windows, tooltip system, pointer hand, cards, ask box                |
-| `src/data/`          | All page content — edit these to update the site (and the AI's knowledge)   |
-| `src/styles/app.css` | Theme colours, pixel font and shared utilities                              |
-| `tests/`             | Unit tests, mirroring `src/` (Vitest + Testing Library)                     |
+| Path                 | What's there                                                                 |
+| -------------------- | ---------------------------------------------------------------------------- |
+| `src/routes/`        | Pages (About, `work/` with its case studies) and the `api/ask` server route  |
+| `src/server/`        | Server-only code: ask handler, system prompt, rate limiter                   |
+| `src/components/`    | Status windows, tooltip system, pointer hand, cards, ask box                 |
+| `src/data/`          | All page content — edit these to update the site (and the AI's knowledge)    |
+| `src/lib/`           | Code shared by browser and server: question limit, link allowlist, year math |
+| `src/start.ts`       | Request middleware that sets the security headers                            |
+| `src/styles/app.css` | Theme colours, pixel font and shared utilities                               |
+| `tests/`             | Unit tests, mirroring `src/` (Vitest + Testing Library)                      |
+| `evals/`             | The "Ask me" eval (`pnpm eval`)                                              |
+| `public/`            | Favicon, profile photo and link-preview image                                |
+| `docs/`              | README screenshot                                                            |
 
 ## How "Ask me" works
 
@@ -83,15 +88,19 @@ the SDK retries transient API errors.
   never does the arithmetic.
 - **Thinking:** `effort: "high"` lets the model reason in hidden thinking
   blocks before answering; only the answer text is streamed to the visitor.
-- **Links:** only the site's own LinkedIn and GitHub URLs become clickable in
-  an answer, so the model can't be steered into producing other links.
+- **Links:** only the site's own LinkedIn, GitHub and project repo URLs become
+  clickable in an answer, so the model can't be steered into producing other
+  links.
+- **Monitoring:** each answer logs its timing and token counts (never the
+  question) to the function logs, so speed and cost are visible on Netlify.
 
 Server code lives in `src/server/` and never ships to the browser.
 
 `pnpm eval` sends 15 real questions through the handler and checks each answer
 against the rules the prompt was tuned for: facts (years, numbers, school),
-no invented skills, LinkedIn handoffs, length and plain wording. It calls the
-API (well under a cent a run), so it runs on demand rather than in CI.
+no invented skills, LinkedIn handoffs, declining off-topic requests, length and
+plain wording. It calls the API (well under a cent a run), so it runs on demand
+rather than in CI.
 
 ## Design notes
 
@@ -100,3 +109,6 @@ API (well under a cent a run), so it runs on demand rather than in CI.
 - Tooltip text is flavour only — nothing important lives solely in a tooltip.
 - Keyboard: Tab or arrow keys move between sections. Animations respect the OS
   "reduce motion" setting, and the dialogue box is announced via `aria-live`.
+- Phones: the dialogue box stays above the on-screen keyboard (Android resizes
+  the page; iOS scrolls the input into view), and "Ask me" doesn't autofocus,
+  so the suggested questions show before the keyboard does.
