@@ -131,7 +131,12 @@ export function AskBox({ onClose }: { onClose: () => void }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm opacity-70">“{asked}”</p>
-      <p aria-busy={status !== "done"}>
+      {/* Regular font for longer reading; capped so long answers scroll inside
+          the box instead of pushing its top off short screens */}
+      <p
+        aria-busy={status !== "done"}
+        className="max-h-[50dvh] overflow-y-auto font-sans"
+      >
         {answer
           ? splitLinks(answer).map((part, i) =>
               typeof part === "string" ? (
