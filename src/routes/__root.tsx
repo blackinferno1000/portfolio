@@ -21,6 +21,7 @@ export const Route = createRootRoute({
       },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
+      { name: "author", content: "Sean Lightfoot" },
       // Link previews (LinkedIn, Slack, etc.). Crawlers need an absolute URL.
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
