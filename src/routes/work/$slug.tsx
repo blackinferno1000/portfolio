@@ -17,6 +17,12 @@ export const Route = createFileRoute("/work/$slug")({
       ? [
           { title: `${loaderData.name} — Sean Lightfoot` },
           { name: "description", content: loaderData.description },
+          // So a shared case-study link previews the project, not the home page
+          {
+            property: "og:title",
+            content: `${loaderData.name} — Sean Lightfoot`,
+          },
+          { property: "og:description", content: loaderData.description },
         ]
       : [],
   }),
