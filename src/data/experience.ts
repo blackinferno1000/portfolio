@@ -126,7 +126,7 @@ export const projects: Project[] = [
     slug: "this-portfolio",
     name: "This Portfolio",
     description:
-      "A JRPG-style portfolio with an AI narrator you can question in the dialogue box.",
+      'A JRPG-style portfolio with a Claude-powered "Ask me" Q&A in the dialogue box.',
     tech: [
       "TanStack Start",
       "React",
