@@ -102,8 +102,12 @@ export const about = {
         description: "Making beats and tracks in my spare time.",
       },
       {
-        name: "Muay Thai",
+        name: "Muay Thai & lifting",
         description: "Training to stay sharp and switch off from the screen.",
+      },
+      {
+        name: "Hiking",
+        description: "Out on the trails when I can.",
       },
       {
         name: "Cooking",
