@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MAX_QUESTION_LENGTH } from "../lib/ask";
+import { splitLinks } from "../lib/links";
 
 type Status = "idle" | "loading" | "streaming" | "done";
 
@@ -125,7 +126,25 @@ export function AskBox({ onClose }: { onClose: () => void }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm opacity-70">“{asked}”</p>
-      <p aria-busy={status !== "done"}>{answer || "…"}</p>
+      <p aria-busy={status !== "done"}>
+        {answer
+          ? splitLinks(answer).map((part, i) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <a
+                  key={i}
+                  href={part.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline"
+                >
+                  {part.text}
+                </a>
+              ),
+            )
+          : "…"}
+      </p>
       {/* Announce the whole answer once it's finished */}
       <p className="sr-only" aria-live="polite">
         {status === "done" ? answer : ""}
