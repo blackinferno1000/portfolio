@@ -44,7 +44,15 @@ function fakeStream(
     finalMessage: async () => {
       chunks.forEach((c) => onText(c));
       if (error) throw error;
-      return { stop_reason };
+      return {
+        stop_reason,
+        usage: {
+          input_tokens: 17,
+          cache_read_input_tokens: 4297,
+          cache_creation_input_tokens: 0,
+          output_tokens: 300,
+        },
+      };
     },
     abort: vi.fn(),
   };
@@ -63,6 +71,7 @@ describe("handleAsk", () => {
     streamMock.mockReset();
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
     vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "log").mockImplementation(() => {});
   });
   afterEach(() => vi.unstubAllEnvs());
 
@@ -164,5 +173,19 @@ describe("handleAsk", () => {
     };
     for (let i = 0; i < 5; i++) await handleAsk(spoofed(i));
     expect((await handleAsk(spoofed(99))).status).toBe(429);
+  });
+
+  it("logs token usage for each answer without the question", async () => {
+    streamMock.mockReturnValue(fakeStream(["Yes."]));
+    const { handleAsk } = await import("../../src/server/ask");
+    await (await handleAsk(post({ question: "secret question?" }))).text();
+
+    const line = vi.mocked(console.log).mock.calls[0]![0] as string;
+    expect(JSON.parse(line)).toMatchObject({
+      event: "ask",
+      cacheRead: 4297,
+      output: 300,
+    });
+    expect(line).not.toContain("secret question");
   });
 });

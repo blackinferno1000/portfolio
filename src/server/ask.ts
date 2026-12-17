@@ -90,6 +90,7 @@ export async function handleAsk(request: Request): Promise<Response> {
 
   const encoder = new TextEncoder();
   const stream = openStream(question);
+  const started = Date.now();
   let cancelled = false;
 
   const body$ = new ReadableStream<Uint8Array>({
@@ -98,6 +99,20 @@ export async function handleAsk(request: Request): Promise<Response> {
       stream.on("text", send);
       try {
         const message = await stream.finalMessage();
+        // Token counts and timing for the host's function logs, to watch cost
+        // and speed; the question itself isn't logged
+        const { usage } = message;
+        console.log(
+          JSON.stringify({
+            event: "ask",
+            ms: Date.now() - started,
+            stop: message.stop_reason,
+            input: usage.input_tokens,
+            cacheRead: usage.cache_read_input_tokens,
+            cacheWrite: usage.cache_creation_input_tokens,
+            output: usage.output_tokens,
+          }),
+        );
         if (message.stop_reason === "refusal") {
           send("\nThe narrator can't help with that one.");
         }
