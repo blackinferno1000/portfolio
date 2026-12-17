@@ -50,7 +50,7 @@ export const jobs: Job[] = [
           "Node.js",
           "Express",
           "PostgreSQL",
-          "SQL",
+          "Databricks",
           "lit-html",
           "Jira API",
         ],
