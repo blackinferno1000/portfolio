@@ -16,7 +16,7 @@ export const about = {
   stats: {
     tooltip: "Some details about me.",
     items: [
-      { name: "Home base", value: "Illinois" },
+      { name: "Home base", value: "Chicago, IL" },
       { name: "Coffee / day", value: "2 cups" },
       { name: "Albums / year", value: "48" },
       { name: "Days training / week", value: "3" },
