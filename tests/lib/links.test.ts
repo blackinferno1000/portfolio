@@ -14,7 +14,13 @@ describe("splitLinks", () => {
     ]);
     expect(splitLinks(`Code: ${github}`)).toEqual([
       "Code: ",
-      { text: github, href: github },
+      { text: "github.com/blackinferno1000", href: github },
+    ]);
+    // Full URLs display without the scheme, "www." or trailing slash
+    expect(splitLinks(`Connect: ${linkedin}.`)).toEqual([
+      "Connect: ",
+      { text: "linkedin.com/in/seanlightfoot", href: linkedin },
+      ".",
     ]);
   });
 
@@ -25,7 +31,7 @@ describe("splitLinks", () => {
       "Repo: ",
       { text: bare, href: repo },
       ", profile: ",
-      { text: github, href: github },
+      { text: "github.com/blackinferno1000", href: github },
     ]);
   });
 

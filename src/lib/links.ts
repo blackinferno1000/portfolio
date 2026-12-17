@@ -18,6 +18,12 @@ const normalize = (url: string) =>
     .replace(/^www\./, "")
     .replace(/\/+$/, "");
 
+const normalizeForDisplay = (url: string) =>
+  url
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .replace(/\/+$/, "");
+
 const allowed = new Map(ALLOWED.map((href) => [normalize(href), href]));
 
 // Bare or full URLs, e.g. "linkedin.com/in/x" or "https://github.com/x"
@@ -35,7 +41,8 @@ export function splitLinks(text: string): Segment[] {
     if (!href) continue;
     const start = match.index;
     if (start > last) segments.push(text.slice(last, start));
-    segments.push({ text: raw, href });
+    // Shown without "https://www." or a trailing slash; the link stays complete
+    segments.push({ text: normalizeForDisplay(raw), href });
     last = start + raw.length;
   }
   if (last < text.length) segments.push(text.slice(last));

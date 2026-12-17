@@ -55,6 +55,7 @@ describe("AskBox", () => {
     expect(link.getAttribute("href")).toBe(
       "https://www.linkedin.com/in/seanlightfoot/",
     );
+    expect(link.textContent).toBe("linkedin.com/in/seanlightfoot");
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 });

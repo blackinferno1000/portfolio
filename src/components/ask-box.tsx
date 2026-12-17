@@ -142,7 +142,8 @@ export function AskBox({ onClose }: { onClose: () => void }) {
                   href={part.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold underline"
+                  // Long URLs have no spaces to break at, so let them wrap anywhere
+                  className="font-semibold underline wrap-anywhere"
                 >
                   {part.text}
                 </a>
