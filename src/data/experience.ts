@@ -92,7 +92,7 @@ export const projects: Project[] = [
     slug: "tickethub",
     name: "Tickethub",
     description:
-      "Agentic support-ticket triage that enriches, routes and acts on tickets across HubSpot, Slack and Linear.",
+      "Agentic support-ticket triage that uses LLM tool calling and an event-driven worker queue to act across HubSpot, Slack and Linear.",
     // TODO: add links and outcomes once it ships
     tech: [
       "TypeScript",
@@ -109,11 +109,12 @@ export const projects: Project[] = [
     problem:
       "Triaging support tickets by hand is slow: each one needs context gathered, an owner chosen and follow-up work done in several tools.",
     approach: [
-      "Enriches each ticket with context before deciding what to do with it.",
-      "Routes tickets and takes actions across HubSpot, Slack and Linear.",
+      "An LLM decides what each ticket needs and acts through tool calls: enriching it with context, routing it and taking follow-up actions.",
+      "Tools cover HubSpot, Slack and Linear, so the same loop can update the CRM, notify the team and open issues.",
       "High-risk actions wait for a human to approve them instead of running automatically.",
     ],
     architecture: [
+      "Event-driven: incoming ticket events go onto a worker queue, and workers run the tool-calling loop, so the system stays responsive under bursts.",
       "Integrations with HubSpot (CRM), Slack (team chat) and Linear (issue tracking).",
       "An approval gate in front of every high-risk action.",
     ],
