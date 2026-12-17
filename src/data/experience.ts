@@ -160,5 +160,9 @@ export const projects: Project[] = [
       "Paid AI calls are bounded by per-IP and site-wide rate limits.",
       "The site itself is the demo — try asking the dialogue box a question.",
     ],
+    evals: [
+      "A 15-question eval sends real questions through the answer route and checks each reply for facts, year estimates, LinkedIn handoffs and plain wording.",
+      "Run on demand before prompt or data changes, since it calls the API; it's how the narrator's rules were tuned.",
+    ],
   },
 ];
