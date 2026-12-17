@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion } from "motion/react";
 import { MAX_QUESTION_LENGTH } from "../lib/ask";
 import { splitLinks } from "../lib/links";
 
@@ -143,7 +144,7 @@ export function AskBox({ onClose }: { onClose: () => void }) {
                 </a>
               ),
             )
-          : "…"}
+          : status !== "done" && <Pondering />}
       </p>
       {/* Announce the whole answer once it's finished */}
       <p className="sr-only" aria-live="polite">
@@ -171,5 +172,26 @@ export function AskBox({ onClose }: { onClose: () => void }) {
         </div>
       )}
     </div>
+  );
+}
+
+// Shown while the model thinks before its first word (a few seconds), so the
+// wait reads as part of the game rather than a stall
+function Pondering() {
+  return (
+    <span>
+      The narrator ponders
+      <span aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <motion.span
+            key={i}
+            animate={{ opacity: [0.2, 1, 0.2] }}
+            transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }}
+          >
+            .
+          </motion.span>
+        ))}
+      </span>
+    </span>
   );
 }

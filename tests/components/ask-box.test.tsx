@@ -23,4 +23,38 @@ describe("AskBox", () => {
       0,
     );
   });
+
+  it("shows the narrator pondering until the first words arrive", async () => {
+    // A request that never resolves, like the model's thinking pause
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => {})),
+    );
+    render(<AskBox onClose={() => {}} />);
+
+    await userEvent.click(screen.getByRole("button", { name: SUGGESTIONS[0] }));
+
+    expect(screen.getByText(/The narrator ponders/)).toBeTruthy();
+  });
+
+  it("links only the site's own profile URLs in an answer", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            "Ask him at linkedin.com/in/seanlightfoot or evil.example.com.",
+          ),
+      ),
+    );
+    render(<AskBox onClose={() => {}} />);
+
+    await userEvent.click(screen.getByRole("button", { name: SUGGESTIONS[0] }));
+
+    const link = await screen.findByRole("link");
+    expect(link.getAttribute("href")).toBe(
+      "https://www.linkedin.com/in/seanlightfoot/",
+    );
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+  });
 });
