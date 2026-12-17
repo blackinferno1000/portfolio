@@ -27,8 +27,9 @@ function openStream(question: string) {
     // prompt. It has no server-side fallback model, so there's no `fallbacks`.
     model: "claude-haiku-5-5",
     // Thinking happens in hidden blocks before the answer (only text is sent to
-    // the visitor), and shares this budget, so leave room beyond the short reply.
-    max_tokens: 4096,
+    // the visitor) and shares this budget. Answers peak near 1,800 tokens, so
+    // this leaves plenty of room; unused tokens cost nothing.
+    max_tokens: 8192,
     output_config: { effort: "high" },
     system: [
       {
@@ -115,6 +116,10 @@ export async function handleAsk(request: Request): Promise<Response> {
         );
         if (message.stop_reason === "refusal") {
           send("\nThe narrator can't help with that one.");
+        } else if (message.stop_reason === "max_tokens") {
+          send(
+            "…\nThe narrator ran out of breath. Try asking something narrower.",
+          );
         }
       } catch (error) {
         if (cancelled) return;

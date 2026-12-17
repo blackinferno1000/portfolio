@@ -120,6 +120,15 @@ describe("handleAsk", () => {
     expect(await res.text()).toContain("can't help");
   });
 
+  it("says so when an answer hits the token limit", async () => {
+    streamMock.mockReturnValue(
+      fakeStream(["Sean has"], { stop_reason: "max_tokens" }),
+    );
+    const { handleAsk } = await import("../../src/server/ask");
+    const res = await handleAsk(post({ question: "Tell me everything" }));
+    expect(await res.text()).toContain("ran out of breath");
+  });
+
   it("rate-limits to 5 questions a minute per IP", async () => {
     streamMock.mockImplementation(() => fakeStream(["ok"]));
     const { handleAsk } = await import("../../src/server/ask");
