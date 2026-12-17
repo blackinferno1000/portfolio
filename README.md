@@ -67,14 +67,25 @@ and every page here is server-rendered.
 ## How "Ask me" works
 
 `POST /api/ask` validates the question (1–300 chars), rate-limits per IP
-(5/min, 30/day) and site-wide (500/day), all in memory, then streams a short
-answer from Claude Haiku 5.5 (the SDK retries transient API errors). The
-per-IP limit keys on Netlify's `x-nf-client-connection-ip`, falling back to
-`X-Forwarded-For` elsewhere. The system
-prompt is built once from `src/data/` only (a test checks it imports nothing
-that could read the environment) and marked for prompt caching; the model
-is told to answer only from that data and to say when it doesn't know. Server
-code lives in `src/server/` and never ships to the browser.
+(5/min, 30/day) and site-wide (500/day), all in memory, then streams the answer
+from Claude Haiku 5.5 as plain text. The per-IP limit keys on Netlify's
+`x-nf-client-connection-ip`, falling back to `X-Forwarded-For` elsewhere, and
+the SDK retries transient API errors.
+
+- **Grounding:** the system prompt is built once from `src/data/` only (a test
+  checks it imports nothing that could read the environment) and marked for
+  prompt caching. The model may connect facts that are there, but not invent
+  new ones; questions only Sean can answer (salary, start date) are handed off
+  to LinkedIn.
+- **Estimates:** skill groups store the year each area started, and the server
+  turns them into approximate years, so figures never go stale and the model
+  never does the arithmetic.
+- **Thinking:** `effort: "high"` lets the model reason in hidden thinking
+  blocks before answering; only the answer text is streamed to the visitor.
+- **Links:** only the site's own LinkedIn and GitHub URLs become clickable in
+  an answer, so the model can't be steered into producing other links.
+
+Server code lives in `src/server/` and never ships to the browser.
 
 ## Design notes
 
