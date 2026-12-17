@@ -39,9 +39,10 @@ export const jobs: Job[] = [
         title: "Publisher Integration Engineer",
         dates: "Apr 2022 – Present",
         bullets: [
-          "Integrate publishers and exchanges into Epsilon's ad serving system, and monitor and debug its components.",
-          "Own several internal tools end to end that speed up the team's processes.",
-          "Co-authored an automation tool that streamlines cross-team Jira workflows and standardizes their output.",
+          "Integrated and supported dozens of publishers and exchanges in Epsilon's ad serving system, monitoring and debugging its components in production.",
+          "Co-authored a Jira automation tool that auto-pulls troubleshooting data across a standing queue of 100+ partner-team tickets, saving 10–20 minutes per ticket by replacing manual fresh-data pulls.",
+          "Built a lit-html browser extension that unifies the team's tools in one hub, and migrated legacy utilities into it, including an ad-placement monitor that signals when an ad fills a placement on a page, and a JSON decoder.",
+          "Wrote SQL across PostgreSQL, Greenplum and Databricks for pulling and joining data, plus Python scripts for parsing and formatting CSVs.",
           "Wrote the team's standard troubleshooting procedures and reference documentation.",
         ],
         tech: [
@@ -49,7 +50,9 @@ export const jobs: Job[] = [
           "Python",
           "Node.js",
           "Express",
+          "SQL",
           "PostgreSQL",
+          "Greenplum",
           "Databricks",
           "lit-html",
           "Jira API",
@@ -64,7 +67,7 @@ export const jobs: Job[] = [
         title: "Software Developer Intern",
         dates: "Apr 2020 – Aug 2020",
         bullets: [
-          "Built and maintained components and applications across GoDaddy's software, front end and back end.",
+          "Built front-end and back-end features with React, Express and JavaScript.",
           "Unit tested with Jest, tested React components in Storybook and published packages.",
         ],
         tech: ["React", "JavaScript", "Express", "Jest", "Storybook"],

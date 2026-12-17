@@ -60,7 +60,15 @@ export const about = {
       },
       {
         category: "Backend & Data",
-        items: ["Node.js", "Express", "PostgreSQL", "REST"],
+        items: [
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "Greenplum",
+          "Databricks",
+          "REST",
+          "GraphQL",
+        ],
       },
       {
         category: "AI / LLM",
@@ -69,6 +77,7 @@ export const about = {
           "Agentic workflows",
           "Tool use",
           "Human-in-the-loop",
+          "RAG",
         ],
       },
       {
@@ -80,6 +89,7 @@ export const about = {
           "Vitest",
           "Storybook",
           "Postman",
+          "Docker",
         ],
       },
     ],
