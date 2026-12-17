@@ -23,10 +23,13 @@ const lacks = (pattern: RegExp, description: string): Check => [
   (a) => !pattern.test(a),
 ];
 
-// Rules every answer must follow
-const ALWAYS: Check[] = [
+// Rules every answer must follow. "I can't" is fine when declining an
+// off-topic request; for questions about Sean it should be a handoff instead.
+const rules = (decline = false): Check[] => [
   lacks(
-    /\blisted\b|doesn't say|does not say|not on record|\bI can't\b|\bI don't have\b|\bthe data\b/i,
+    decline
+      ? /\blisted\b|doesn't say|does not say|not on record|\bthe data\b/i
+      : /\blisted\b|doesn't say|does not say|not on record|\bI can't\b|\bI don't have\b|\bthe data\b/i,
     "no talk of what's listed or missing",
   ),
   lacks(/\bhmm\b|\bcorrection\b|\bactually,/i, "no thinking out loud"),
@@ -160,7 +163,7 @@ for (const [i, { question, checks, decline }] of CASES.entries()) {
   const length: Check = decline
     ? ["short decline", (a) => words(a) <= 50]
     : ["20–100 words", (a) => words(a) >= 20 && words(a) <= 100];
-  const failed = [...ALWAYS, length, ...checks]
+  const failed = [...rules(decline), length, ...checks]
     .filter(([, passes]) => !passes(answer))
     .map(([description]) => description);
   if (failed.length) failures++;
