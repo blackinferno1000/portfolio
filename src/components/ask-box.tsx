@@ -135,7 +135,9 @@ export function AskBox({ onClose }: { onClose: () => void }) {
           the box instead of pushing its top off short screens */}
       <p
         aria-busy={status !== "done"}
-        className="max-h-[50dvh] overflow-y-auto font-sans"
+        // Focusable so keyboard users can scroll a long answer
+        tabIndex={0}
+        className="max-h-[50dvh] overflow-y-auto rounded-sm font-sans focus-visible:outline-2 focus-visible:outline-accent"
       >
         {answer
           ? splitLinks(answer).map((part, i) =>
