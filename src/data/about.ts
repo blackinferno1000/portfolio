@@ -98,6 +98,8 @@ export const about = {
           "Tool use",
           "Human-in-the-loop",
           "RAG",
+          "Prompt engineering",
+          "Evals",
         ],
       },
       {

@@ -137,6 +137,7 @@ export const projects: Project[] = [
       "TypeScript",
       "Tailwind CSS",
       "Claude API",
+      "Evals",
       "Vitest",
       "Netlify",
     ],
@@ -147,11 +148,14 @@ export const projects: Project[] = [
     approach: [
       "Menu-style UI: every section explains itself in a typewriter dialogue box on hover, tap, focus or arrow keys.",
       '"Ask me": questions stream back from a server route that grounds Claude in the site\'s own data.',
+      "The narrator may connect facts but never invent them, and hands questions only Sean can answer (salary, start date) to LinkedIn.",
       "Strict TypeScript, tests and CI on every push.",
     ],
     architecture: [
       "TanStack Start with SSR on Netlify Functions; content lives in typed data modules.",
       "/api/ask server route: validation, per-IP and site-wide rate limits, prompt-cached system context, streamed response.",
+      "Claude Haiku 5.5 at high effort reasons in hidden thinking; only the answer streams to the visitor.",
+      "Skill years are computed in code from start dates, so estimates never go stale.",
       "Accessible by default: keyboard navigation, aria-live dialogue, reduced-motion support.",
     ],
     outcome: [
@@ -162,7 +166,8 @@ export const projects: Project[] = [
     ],
     evals: [
       "A 15-question eval sends real questions through the answer route and checks each reply for facts, year estimates, LinkedIn handoffs and plain wording.",
-      "Run on demand before prompt or data changes, since it calls the API; it's how the narrator's rules were tuned.",
+      "Includes adversarial cases: skills he doesn't have, salary and a prompt injection, which must be declined or handed off without inventing anything.",
+      "Run on demand before prompt or data changes, since it calls the API; each of the prompt's rules was tuned against real answers that broke it.",
     ],
   },
 ];
