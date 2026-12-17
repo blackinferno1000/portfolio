@@ -1,11 +1,15 @@
 import { about } from "../data/about";
+import { projects } from "../data/experience";
 
 export type Segment = string | { text: string; href: string };
 
-// Only the site's own profile links become clickable. Answers come from a
-// model, so any other URL stays plain text rather than a link someone could
-// talk the narrator into producing.
-const ALLOWED = Object.values(about.bio.links);
+// Only the site's own profile and project repo links become clickable.
+// Answers come from a model, so any other URL stays plain text rather than a
+// link someone could talk the narrator into producing.
+const ALLOWED = [
+  ...Object.values(about.bio.links),
+  ...projects.flatMap((project) => project.githubUrl ?? []),
+];
 
 const normalize = (url: string) =>
   url

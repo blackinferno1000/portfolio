@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { splitLinks } from "../../src/lib/links";
 import { about } from "../../src/data/about";
+import { projects } from "../../src/data/experience";
 
 const { linkedin, github } = about.bio.links;
 
@@ -13,6 +14,17 @@ describe("splitLinks", () => {
     ]);
     expect(splitLinks(`Code: ${github}`)).toEqual([
       "Code: ",
+      { text: github, href: github },
+    ]);
+  });
+
+  it("links project repos, kept separate from the profile link", () => {
+    const repo = projects.find((p) => p.githubUrl)!.githubUrl!;
+    const bare = repo.replace("https://", "");
+    expect(splitLinks(`Repo: ${bare}, profile: ${github}`)).toEqual([
+      "Repo: ",
+      { text: bare, href: repo },
+      ", profile: ",
       { text: github, href: github },
     ]);
   });
