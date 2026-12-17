@@ -26,8 +26,10 @@ function openStream(question: string) {
     // Haiku is quick and cheap, and the answers only need what's in the
     // prompt. It has no server-side fallback model, so there's no `fallbacks`.
     model: "claude-haiku-5-5",
-    max_tokens: 1024, // answers are deliberately short
-    output_config: { effort: "low" },
+    // Thinking happens in hidden blocks before the answer (only text is sent to
+    // the visitor), and shares this budget, so leave room beyond the short reply.
+    max_tokens: 4096,
+    output_config: { effort: "medium" },
     system: [
       {
         type: "text",
