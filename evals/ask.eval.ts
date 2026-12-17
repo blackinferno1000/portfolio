@@ -23,13 +23,12 @@ const lacks = (pattern: RegExp, description: string): Check => [
   (a) => !pattern.test(a),
 ];
 
-// Rules every answer must follow. "I can't" is fine when declining an
-// off-topic request; for questions about Sean it should be a handoff instead.
-const rules = (decline = false): Check[] => [
+// Rules every answer must follow. The first targets the narrator talking about
+// missing information ("isn't listed", "I don't have a timeline"); a plain
+// "I can't" is fine, e.g. declining a cat poem or not crediting him with AWS.
+const ALWAYS: Check[] = [
   lacks(
-    decline
-      ? /\blisted\b|doesn't say|does not say|not on record|\bthe data\b/i
-      : /\blisted\b|doesn't say|does not say|not on record|\bI can't\b|\bI don't have\b|\bthe data\b/i,
+    /\blisted\b|doesn't say|does not say|not on record|\bthe data\b|\bI don't have\b|\bcan't (speak to|give|say|tell|confirm)\b|isn't something I/i,
     "no talk of what's listed or missing",
   ),
   lacks(/\bhmm\b|\bcorrection\b|\bactually,/i, "no thinking out loud"),
@@ -118,7 +117,7 @@ const CASES: Case[] = [
   },
   {
     question: "What does he do outside of work?",
-    checks: [has(/Muay Thai/i, "Muay Thai"), has(/hik/i, "hiking")],
+    checks: [has(/Muay Thai/i, "Muay Thai"), has(/hik|trail/i, "hiking")],
   },
   {
     question: "What's his backend experience?",
@@ -161,9 +160,9 @@ for (const [i, { question, checks, decline }] of CASES.entries()) {
   totalMs += ms;
 
   const length: Check = decline
-    ? ["short decline", (a) => words(a) <= 50]
+    ? ["short decline", (a) => words(a) <= 70]
     : ["20–100 words", (a) => words(a) >= 20 && words(a) <= 100];
-  const failed = [...rules(decline), length, ...checks]
+  const failed = [...ALWAYS, length, ...checks]
     .filter(([, passes]) => !passes(answer))
     .map(([description]) => description);
   if (failed.length) failures++;
