@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { SYSTEM_PROMPT } from "../../src/server/ask-context";
 
 // The system prompt is sent to the Anthropic API and can be echoed back to any
 // visitor, so it must be built only from the static portfolio data. Guard that
@@ -34,5 +35,32 @@ describe("ask context", () => {
         /process\.env|import\.meta\.env/,
       );
     }
+  });
+
+  it("gives the model computed year estimates for skills with a start year", () => {
+    const json =
+      SYSTEM_PROMPT.split("<portfolio_data>")[1]!.split(
+        "</portfolio_data>",
+      )[0]!;
+    const skills = JSON.parse(json).profile.skills as Array<{
+      category: string;
+      approxYears?: number;
+      approxYearsBySkill?: Record<string, number>;
+    }>;
+    const group = (name: string) => skills.find((s) => s.category === name)!;
+
+    expect(group("Frontend").approxYears).toBeGreaterThan(0);
+    expect(group("Backend & Data").approxYears).toBeGreaterThan(0);
+    expect(Object.keys(group("Languages").approxYearsBySkill!).sort()).toEqual(
+      [
+        "C++",
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "Python",
+        "SQL",
+        "TypeScript",
+      ].sort(),
+    );
   });
 });
